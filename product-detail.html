@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>รายละเอียดสินค้า — MarketHub</title>
+  <meta name="description" content="ดูรายละเอียดสินค้า รูปภาพ ราคา และรีวิวก่อนตัดสินใจซื้อที่ MarketHub">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="navbar__top">
+      <div class="container">
+        <span>จัดส่งฟรีเมื่อซื้อครบ ฿1,000</span>
+        <a href="#">ช่วยเหลือ</a>
+      </div>
+    </div>
+    <div class="navbar__main">
+      <div class="container">
+        <a href="index.html" class="logo">
+          <span class="logo__mark">M</span>
+          MarketHub
+        </a>
+        <nav class="nav-links">
+          <a href="index.html">หน้าแรก</a>
+          <a href="products.html">สินค้าทั้งหมด</a>
+          <a href="cart.html">ตะกร้า</a>
+        </nav>
+        <div class="navbar__search">
+          <input type="text" placeholder="ค้นหาสินค้าที่คุณต้องการ...">
+          <button aria-label="ค้นหา">🔍</button>
+        </div>
+        <div class="navbar__actions">
+          <a href="cart.html" class="cart-link" aria-label="ตะกร้าสินค้า">
+            🛒
+            <span class="cart-badge">0</span>
+          </a>
+          <button class="hamburger" aria-label="เมนู"><span></span><span></span><span></span></button>
+        </div>
+      </div>
+    </div>
+    <div class="mobile-search">
+      <div class="navbar__search" style="max-width:none;">
+        <input type="text" placeholder="ค้นหาสินค้า...">
+        <button aria-label="ค้นหา">🔍</button>
+      </div>
+      <nav class="nav-links" style="flex-direction:column; align-items:flex-start; gap:14px; margin-top:14px;">
+        <a href="index.html">หน้าแรก</a>
+        <a href="products.html">สินค้าทั้งหมด</a>
+        <a href="cart.html">ตะกร้า</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="index.html">หน้าแรก</a><span>/</span>
+      <a href="products.html">สินค้าทั้งหมด</a><span>/</span>
+      <span id="breadcrumbName">กำลังโหลด...</span>
+    </div>
+
+    <div class="pd-layout" id="pdRoot">
+      <div class="skeleton" style="height:420px;"></div>
+      <div class="skeleton" style="height:420px;"></div>
+    </div>
+
+    <section class="section">
+      <div class="section__head">
+        <h2>สินค้าที่เกี่ยวข้อง</h2>
+      </div>
+      <div class="product-grid" id="relatedGrid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div>
+        <div class="footer__brand">Market<span>Hub</span></div>
+        <p class="footer__desc">ตลาดออนไลน์ที่รวมสินค้าคุณภาพหลากหลายหมวดหมู่ไว้ในที่เดียว ช้อปง่าย ราคาคุ้มค่า จัดส่งรวดเร็วทั่วประเทศ</p>
+      </div>
+      <div>
+        <h4>ช้อปปิ้ง</h4>
+        <ul>
+          <li><a href="products.html">สินค้าทั้งหมด</a></li>
+          <li><a href="cart.html">ตะกร้าของฉัน</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>ช่วยเหลือ</h4>
+        <ul>
+          <li><a href="#">วิธีการสั่งซื้อ</a></li>
+          <li><a href="#">การจัดส่ง</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>ติดต่อเรา</h4>
+        <ul>
+          <li>support@markethub.example</li>
+          <li>02-123-4567</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">© 2026 MarketHub. โปรเจกต์สาธิต Front-end เท่านั้น ไม่มีการซื้อขายจริง</div>
+  </footer>
+
+  <script src="data/products-fallback.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/products.js"></script>
+</body>
+</html>

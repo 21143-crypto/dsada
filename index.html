@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MarketHub — ช้อปสินค้าออนไลน์ ครบ จบ ในที่เดียว</title>
+  <meta name="description" content="MarketHub ตลาดออนไลน์ที่รวมสินค้าอิเล็กทรอนิกส์ แฟชั่น ของใช้ในบ้าน ความงาม และอุปกรณ์กีฬา ในราคาที่คุ้มค่า">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- ========== NAVBAR ========== -->
+  <header class="navbar">
+    <div class="navbar__top">
+      <div class="container">
+        <span>จัดส่งฟรีเมื่อซื้อครบ ฿1,000</span>
+        <a href="#">ช่วยเหลือ</a>
+      </div>
+    </div>
+    <div class="navbar__main">
+      <div class="container">
+        <a href="index.html" class="logo">
+          <span class="logo__mark">M</span>
+          MarketHub
+        </a>
+
+        <nav class="nav-links">
+          <a href="index.html" class="active">หน้าแรก</a>
+          <a href="products.html">สินค้าทั้งหมด</a>
+          <a href="cart.html">ตะกร้า</a>
+        </nav>
+
+        <div class="navbar__search">
+          <input type="text" placeholder="ค้นหาสินค้าที่คุณต้องการ...">
+          <button aria-label="ค้นหา">🔍</button>
+        </div>
+
+        <div class="navbar__actions">
+          <a href="cart.html" class="cart-link" aria-label="ตะกร้าสินค้า">
+            🛒
+            <span class="cart-badge">0</span>
+          </a>
+          <button class="hamburger" aria-label="เมนู">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="mobile-search">
+      <div class="navbar__search" style="max-width:none;">
+        <input type="text" placeholder="ค้นหาสินค้า...">
+        <button aria-label="ค้นหา">🔍</button>
+      </div>
+      <nav class="nav-links" style="flex-direction:column; align-items:flex-start; gap:14px; margin-top:14px;">
+        <a href="index.html">หน้าแรก</a>
+        <a href="products.html">สินค้าทั้งหมด</a>
+        <a href="cart.html">ตะกร้า</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ========== HERO ========== -->
+    <section class="container">
+      <div class="hero">
+        <div class="container">
+          <div>
+            <span class="hero__eyebrow">✨ ดีลสุดคุ้มประจำสัปดาห์</span>
+            <h1>ช้อปง่าย ได้ของดี<br>ในราคาที่คุณยิ้มได้</h1>
+            <p>รวมสินค้าคุณภาพหลากหลายหมวดหมู่ พร้อมส่งตรงถึงหน้าบ้านคุณ เลือกชม เปรียบเทียบ และสั่งซื้อได้ในไม่กี่คลิก</p>
+            <div class="hero__actions">
+              <a href="products.html" class="btn btn-primary btn-lg">เลือกซื้อเลย</a>
+              <a href="#categories" class="btn btn-outline btn-lg">ดูหมวดหมู่สินค้า</a>
+            </div>
+          </div>
+          <div class="hero__art" aria-hidden="true">
+            <div class="hero__tag hero__tag--1">ลดสูงสุด <b>40%</b></div>
+            <div class="hero__tag hero__tag--2">ส่งฟรี 🚚</div>
+            <div class="hero__tag hero__tag--3">รีวิว 4.8 ★</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CATEGORIES ========== -->
+    <section class="container section" id="categories">
+      <div class="section__head">
+        <h2>หมวดหมู่สินค้า</h2>
+        <span>เลือกช้อปตามที่คุณสนใจ</span>
+      </div>
+      <div class="categories">
+        <a class="category-card" href="products.html?category=electronics">
+          <div class="category-card__icon">💻</div>
+          <div class="category-card__name">Electronics</div>
+        </a>
+        <a class="category-card" href="products.html?category=fashion">
+          <div class="category-card__icon">👗</div>
+          <div class="category-card__name">Fashion</div>
+        </a>
+        <a class="category-card" href="products.html?category=home">
+          <div class="category-card__icon">🏠</div>
+          <div class="category-card__name">Home</div>
+        </a>
+        <a class="category-card" href="products.html?category=beauty">
+          <div class="category-card__icon">💄</div>
+          <div class="category-card__name">Beauty</div>
+        </a>
+        <a class="category-card" href="products.html?category=sports">
+          <div class="category-card__icon">⚽</div>
+          <div class="category-card__name">Sports</div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ========== FEATURED PRODUCTS ========== -->
+    <section class="container section">
+      <div class="section__head">
+        <h2>สินค้าแนะนำ</h2>
+        <a href="products.html" class="section__link">ดูทั้งหมด →</a>
+      </div>
+      <div class="product-grid" id="featuredGrid" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="container">
+      <div>
+        <div class="footer__brand">Market<span>Hub</span></div>
+        <p class="footer__desc">ตลาดออนไลน์ที่รวมสินค้าคุณภาพหลากหลายหมวดหมู่ไว้ในที่เดียว ช้อปง่าย ราคาคุ้มค่า จัดส่งรวดเร็วทั่วประเทศ</p>
+      </div>
+      <div>
+        <h4>ช้อปปิ้ง</h4>
+        <ul>
+          <li><a href="products.html">สินค้าทั้งหมด</a></li>
+          <li><a href="cart.html">ตะกร้าของฉัน</a></li>
+          <li><a href="products.html?category=electronics">ดีลอิเล็กทรอนิกส์</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>ช่วยเหลือ</h4>
+        <ul>
+          <li><a href="#">วิธีการสั่งซื้อ</a></li>
+          <li><a href="#">การจัดส่ง</a></li>
+          <li><a href="#">การคืนสินค้า</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>ติดต่อเรา</h4>
+        <ul>
+          <li>support@markethub.example</li>
+          <li>02-123-4567</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">© 2026 MarketHub. โปรเจกต์สาธิต Front-end เท่านั้น ไม่มีการซื้อขายจริง</div>
+  </footer>
+
+  <script src="data/products-fallback.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/products.js"></script>
+</body>
+</html>

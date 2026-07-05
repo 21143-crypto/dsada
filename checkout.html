@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ชำระเงิน — MarketHub</title>
+  <meta name="description" content="กรอกข้อมูลจัดส่งและเลือกวิธีชำระเงินเพื่อยืนยันคำสั่งซื้อที่ MarketHub">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="navbar__top">
+      <div class="container">
+        <span>จัดส่งฟรีเมื่อซื้อครบ ฿1,000</span>
+        <a href="#">ช่วยเหลือ</a>
+      </div>
+    </div>
+    <div class="navbar__main">
+      <div class="container">
+        <a href="index.html" class="logo">
+          <span class="logo__mark">M</span>
+          MarketHub
+        </a>
+        <nav class="nav-links">
+          <a href="index.html">หน้าแรก</a>
+          <a href="products.html">สินค้าทั้งหมด</a>
+          <a href="cart.html">ตะกร้า</a>
+        </nav>
+        <div class="navbar__search">
+          <input type="text" placeholder="ค้นหาสินค้าที่คุณต้องการ...">
+          <button aria-label="ค้นหา">🔍</button>
+        </div>
+        <div class="navbar__actions">
+          <a href="cart.html" class="cart-link" aria-label="ตะกร้าสินค้า">
+            🛒
+            <span class="cart-badge">0</span>
+          </a>
+          <button class="hamburger" aria-label="เมนู"><span></span><span></span><span></span></button>
+        </div>
+      </div>
+    </div>
+    <div class="mobile-search">
+      <div class="navbar__search" style="max-width:none;">
+        <input type="text" placeholder="ค้นหาสินค้า...">
+        <button aria-label="ค้นหา">🔍</button>
+      </div>
+      <nav class="nav-links" style="flex-direction:column; align-items:flex-start; gap:14px; margin-top:14px;">
+        <a href="index.html">หน้าแรก</a>
+        <a href="products.html">สินค้าทั้งหมด</a>
+        <a href="cart.html">ตะกร้า</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="checkoutRoot">
+    <div class="breadcrumb">
+      <a href="index.html">หน้าแรก</a><span>/</span>
+      <a href="cart.html">ตะกร้าสินค้า</a><span>/</span>
+      ชำระเงิน
+    </div>
+
+    <div class="section__head">
+      <h2>ดำเนินการชำระเงิน</h2>
+    </div>
+
+    <div class="checkout-layout">
+      <form class="checkout-form" id="checkoutForm" novalidate>
+        <h3>ข้อมูลผู้รับสินค้า</h3>
+        <div class="form-grid">
+          <div class="form-group" data-field="firstName">
+            <label for="firstName">ชื่อ</label>
+            <input type="text" id="firstName" name="firstName" autocomplete="given-name">
+            <div class="error-msg">กรุณากรอกชื่อ</div>
+          </div>
+          <div class="form-group" data-field="lastName">
+            <label for="lastName">นามสกุล</label>
+            <input type="text" id="lastName" name="lastName" autocomplete="family-name">
+            <div class="error-msg">กรุณากรอกนามสกุล</div>
+          </div>
+          <div class="form-group" data-field="phone">
+            <label for="phone">เบอร์โทรศัพท์</label>
+            <input type="tel" id="phone" name="phone" placeholder="0812345678" autocomplete="tel">
+            <div class="error-msg">กรุณากรอกเบอร์โทรให้ถูกต้อง</div>
+          </div>
+          <div class="form-group" data-field="email">
+            <label for="email">อีเมล</label>
+            <input type="email" id="email" name="email" autocomplete="email">
+            <div class="error-msg">กรุณากรอกอีเมลให้ถูกต้อง</div>
+          </div>
+          <div class="form-group full" data-field="address">
+            <label for="address">ที่อยู่จัดส่ง</label>
+            <input type="text" id="address" name="address" autocomplete="street-address">
+            <div class="error-msg">กรุณากรอกที่อยู่</div>
+          </div>
+          <div class="form-group" data-field="province">
+            <label for="province">จังหวัด</label>
+            <input type="text" id="province" name="province" autocomplete="address-level1">
+            <div class="error-msg">กรุณากรอกจังหวัด</div>
+          </div>
+          <div class="form-group" data-field="zip">
+            <label for="zip">รหัสไปรษณีย์</label>
+            <input type="text" id="zip" name="zip" inputmode="numeric" placeholder="10110" autocomplete="postal-code">
+            <div class="error-msg">รหัสไปรษณีย์ต้องมี 5 หลัก</div>
+          </div>
+        </div>
+
+        <h3 style="margin-top:8px;">วิธีชำระเงิน</h3>
+        <div class="form-group" data-field="payment">
+          <div class="payment-options">
+            <label class="payment-option">
+              <input type="radio" name="payment" value="credit-card">
+              <span class="icon">💳</span> บัตรเครดิต / เดบิต
+            </label>
+            <label class="payment-option">
+              <input type="radio" name="payment" value="qr">
+              <span class="icon">📱</span> QR Payment (พร้อมเพย์)
+            </label>
+            <label class="payment-option">
+              <input type="radio" name="payment" value="cod">
+              <span class="icon">💵</span> เก็บเงินปลายทาง (COD)
+            </label>
+          </div>
+          <div class="error-msg">กรุณาเลือกวิธีชำระเงิน</div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg btn-block" style="margin-top:20px;">ยืนยันคำสั่งซื้อ</button>
+      </form>
+
+      <aside class="order-summary">
+        <h3>สรุปรายการสินค้า</h3>
+        <div class="order-summary__items" id="orderItems"></div>
+        <div class="summary-row"><span>ยอดรวมสินค้า</span><span id="coSubtotal">฿0</span></div>
+        <div class="summary-row"><span>ภาษีมูลค่าเพิ่ม (VAT 7%)</span><span id="coVat">฿0</span></div>
+        <div class="summary-row"><span>ค่าจัดส่ง</span><span id="coShipping">฿0</span></div>
+        <div class="summary-row total"><span>ยอดรวมทั้งสิ้น</span><span class="price" id="coTotal">฿0</span></div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div>
+        <div class="footer__brand">Market<span>Hub</span></div>
+        <p class="footer__desc">ตลาดออนไลน์ที่รวมสินค้าคุณภาพหลากหลายหมวดหมู่ไว้ในที่เดียว ช้อปง่าย ราคาคุ้มค่า จัดส่งรวดเร็วทั่วประเทศ</p>
+      </div>
+      <div>
+        <h4>ช้อปปิ้ง</h4>
+        <ul>
+          <li><a href="products.html">สินค้าทั้งหมด</a></li>
+          <li><a href="cart.html">ตะกร้าของฉัน</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>ช่วยเหลือ</h4>
+        <ul>
+          <li><a href="#">วิธีการสั่งซื้อ</a></li>
+          <li><a href="#">การจัดส่ง</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>ติดต่อเรา</h4>
+        <ul>
+          <li>support@markethub.example</li>
+          <li>02-123-4567</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">© 2026 MarketHub. โปรเจกต์สาธิต Front-end เท่านั้น ไม่มีการซื้อขายจริง</div>
+  </footer>
+
+  <!-- ========== SUCCESS MODAL ========== -->
+  <div class="modal-overlay" id="successModal">
+    <div class="modal">
+      <div class="modal__icon">✓</div>
+      <h3>สั่งซื้อสำเร็จ!</h3>
+      <p>ขอบคุณสำหรับคำสั่งซื้อ หมายเลขคำสั่งซื้อของคุณคือ <strong id="orderIdText"></strong></p>
+      <button class="btn btn-primary btn-block" id="modalHomeBtn">กลับสู่หน้าแรก</button>
+    </div>
+  </div>
+
+  <script src="data/products-fallback.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/checkout.js"></script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>สินค้าทั้งหมด — MarketHub</title>
+  <meta name="description" content="เลือกชมสินค้าทั้งหมดของ MarketHub พร้อมตัวกรองหมวดหมู่ ช่วงราคา และคะแนนรีวิว">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="navbar__top">
+      <div class="container">
+        <span>จัดส่งฟรีเมื่อซื้อครบ ฿1,000</span>
+        <a href="#">ช่วยเหลือ</a>
+      </div>
+    </div>
+    <div class="navbar__main">
+      <div class="container">
+        <a href="index.html" class="logo">
+          <span class="logo__mark">M</span>
+          MarketHub
+        </a>
+        <nav class="nav-links">
+          <a href="index.html">หน้าแรก</a>
+          <a href="products.html" class="active">สินค้าทั้งหมด</a>
+          <a href="cart.html">ตะกร้า</a>
+        </nav>
+        <div class="navbar__search">
+          <input type="text" id="listingSearch" placeholder="ค้นหาสินค้าที่คุณต้องการ...">
+          <button aria-label="ค้นหา">🔍</button>
+        </div>
+        <div class="navbar__actions">
+          <a href="cart.html" class="cart-link" aria-label="ตะกร้าสินค้า">
+            🛒
+            <span class="cart-badge">0</span>
+          </a>
+          <button class="hamburger" aria-label="เมนู"><span></span><span></span><span></span></button>
+        </div>
+      </div>
+    </div>
+    <div class="mobile-search">
+      <div class="navbar__search" style="max-width:none;">
+        <input type="text" placeholder="ค้นหาสินค้า...">
+        <button aria-label="ค้นหา">🔍</button>
+      </div>
+      <nav class="nav-links" style="flex-direction:column; align-items:flex-start; gap:14px; margin-top:14px;">
+        <a href="index.html">หน้าแรก</a>
+        <a href="products.html">สินค้าทั้งหมด</a>
+        <a href="cart.html">ตะกร้า</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="index.html">หน้าแรก</a><span>/</span>สินค้าทั้งหมด
+    </div>
+
+    <div class="products-layout">
+      <!-- ========== SIDEBAR FILTERS ========== -->
+      <aside class="filters">
+        <h3>ตัวกรองสินค้า</h3>
+
+        <div class="filter-group">
+          <h4>หมวดหมู่</h4>
+          <label class="filter-option"><input type="checkbox" class="filter-category" value="electronics"> Electronics</label>
+          <label class="filter-option"><input type="checkbox" class="filter-category" value="fashion"> Fashion</label>
+          <label class="filter-option"><input type="checkbox" class="filter-category" value="home"> Home</label>
+          <label class="filter-option"><input type="checkbox" class="filter-category" value="beauty"> Beauty</label>
+          <label class="filter-option"><input type="checkbox" class="filter-category" value="sports"> Sports</label>
+        </div>
+
+        <div class="filter-group">
+          <h4>ช่วงราคา (฿)</h4>
+          <div class="price-range">
+            <input type="number" id="minPrice" placeholder="ต่ำสุด" min="0">
+            <span>—</span>
+            <input type="number" id="maxPrice" placeholder="สูงสุด" min="0">
+          </div>
+          <button class="btn btn-outline btn-block btn-sm" id="applyPriceBtn">ใช้ตัวกรองราคา</button>
+        </div>
+
+        <div class="filter-group">
+          <h4>คะแนนรีวิว</h4>
+          <label class="filter-option"><input type="radio" name="rating" class="filter-rating" value="0" checked> ทั้งหมด</label>
+          <label class="filter-option"><input type="radio" name="rating" class="filter-rating" value="4.5"> 4.5 ขึ้นไป</label>
+          <label class="filter-option"><input type="radio" name="rating" class="filter-rating" value="4"> 4.0 ขึ้นไป</label>
+          <label class="filter-option"><input type="radio" name="rating" class="filter-rating" value="3"> 3.0 ขึ้นไป</label>
+        </div>
+
+        <button class="btn btn-dark btn-block btn-sm" id="clearFiltersBtn">ล้างตัวกรองทั้งหมด</button>
+      </aside>
+
+      <!-- ========== PRODUCT GRID ========== -->
+      <section>
+        <div class="products-toolbar">
+          <span class="products-toolbar__count" id="resultCount">กำลังโหลด...</span>
+          <div class="products-toolbar__sort">
+            <label for="sortSelect">เรียงตาม</label>
+            <select id="sortSelect">
+              <option value="relevance">แนะนำ</option>
+              <option value="price-asc">ราคา: น้อยไปมาก</option>
+              <option value="price-desc">ราคา: มากไปน้อย</option>
+              <option value="newest">มาใหม่ล่าสุด</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="product-grid" id="productGrid" aria-live="polite"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div>
+        <div class="footer__brand">Market<span>Hub</span></div>
+        <p class="footer__desc">ตลาดออนไลน์ที่รวมสินค้าคุณภาพหลากหลายหมวดหมู่ไว้ในที่เดียว ช้อปง่าย ราคาคุ้มค่า จัดส่งรวดเร็วทั่วประเทศ</p>
+      </div>
+      <div>
+        <h4>ช้อปปิ้ง</h4>
+        <ul>
+          <li><a href="products.html">สินค้าทั้งหมด</a></li>
+          <li><a href="cart.html">ตะกร้าของฉัน</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>ช่วยเหลือ</h4>
+        <ul>
+          <li><a href="#">วิธีการสั่งซื้อ</a></li>
+          <li><a href="#">การจัดส่ง</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>ติดต่อเรา</h4>
+        <ul>
+          <li>support@markethub.example</li>
+          <li>02-123-4567</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">© 2026 MarketHub. โปรเจกต์สาธิต Front-end เท่านั้น ไม่มีการซื้อขายจริง</div>
+  </footer>
+
+  <script src="data/products-fallback.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/products.js"></script>
+  <script>
+    // Preselect category from ?category= query param, if present
+    document.addEventListener('DOMContentLoaded', () => {
+      const cat = new URLSearchParams(window.location.search).get('category');
+      if (cat) {
+        const cb = document.querySelector(`.filter-category[value="${cat}"]`);
+        if (cb) cb.checked = true;
+      }
+    });
+  </script>
+</body>
+</html>
